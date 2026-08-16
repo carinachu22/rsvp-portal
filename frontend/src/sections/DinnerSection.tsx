@@ -1,0 +1,82 @@
+import dinnerPhoto from "../assets/images/dinnerPhoto.png";
+
+const schedule = [
+  "6.30pm Guests to arrive",
+  "7.00pm Walk-in",
+  "10.00pm End",
+];
+
+const DinnerSection = () => {
+  return (
+    <section className="flex flex-col items-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
+      {/* Dinner image */}
+      <img
+        src={dinnerPhoto}
+        alt=""
+        className="mb-3 w-12 sm:w-14"
+      />
+
+      {/* Title */}
+      <h1 className="font-heading text-3xl sm:text-4xl">
+        dinner
+      </h1>
+
+      {/* Venue */}
+      <div className="mt-7 text-center sm:mt-9">
+        <h2 className="font-heading text-xl sm:text-2xl">
+          venue
+        </h2>
+
+        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
+          Empress
+        </p>
+
+        <p className="mt-1 font-body text-xs sm:text-sm">
+          1 Empress Place, (S) 179555
+        </p>
+      </div>
+
+      {/* Schedule */}
+      <div className="mt-9 w-full sm:mt-12">
+        <h2 className="text-center font-heading text-xl sm:text-2xl">
+          schedule
+        </h2>
+
+        <div className="relative mx-auto mt-6 w-fit sm:mt-7">
+          {/* Vertical line */}
+          <div className="absolute bottom-2 left-[5px] top-2 w-px bg-secondary" />
+
+          <div className="space-y-4 sm:space-y-5">
+            {schedule.map((item) => (
+              <div
+                key={item}
+                className="relative flex items-center gap-5"
+              >
+                {/* Timeline circle */}
+                <div className="z-10 h-3 w-3 shrink-0 rounded-full border border-secondary bg-primary" />
+
+                {/* Schedule text */}
+                <p className="font-body text-sm sm:text-base">
+                  {item}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Dress code */}
+      <div className="mt-10 text-center sm:mt-12">
+        <h2 className="font-heading text-xl sm:text-2xl">
+          dress code
+        </h2>
+
+        <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
+          Smart Casual
+        </p>
+      </div>
+    </section>
+  );
+};
+
+export default DinnerSection;

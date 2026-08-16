@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bittersourdemo";
+  src: url("./assets/fonts/Bittersourdemo-axrw9.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("./assets/fonts/ArefRuqaa-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --color-primary: #fbfae2;
+  --color-secondary: #293a94;
+  --color-input: #5f70ca;
+
+  --font-heading: "Bittersourdemo", sans-serif;
+  --font-body: "Aref Ruqaa", sans-serif;
+}
