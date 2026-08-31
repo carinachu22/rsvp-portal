@@ -2,7 +2,7 @@ import macaroniPhoto from "../assets/images/macaroniPhoto.png";
 import Button from "../components/Button";
 
 const HomePage = () => {
-  const handleSectionNavigate = (sectionId) =>{
+  const handleSectionNavigate = (sectionId:any) =>{
     const section = document.getElementById(sectionId);
 
     section?.scrollIntoView({

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ACCESS_STORAGE_KEY, type GuestAccess } from "../access";
+import { ACCESS_STORAGE_KEY, type Invitation } from "../access";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; 
 
 type AccessSectionProps = {
-  onAccessGranted: (access: GuestAccess) => void;
+  onAccessGranted: (access: Invitation) => void;
 };
 
 const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
@@ -29,7 +29,7 @@ const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
 
       const data = await res.json();
 
-      const access: GuestAccess = {
+      const access: Invitation = {
         code: enteredCode,
         hasDinnerAccess: data.hasDinnerAccess,
         lunchPlusOnesAllowed: data.lunchPlusOnesAllowed,

@@ -511,7 +511,6 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
           <Button
             type="submit"
             variant="secondary"
-            disabled={submitting}
             className="h-10 disabled:opacity-50"
           >
             {submitting ? "Submitting..." : hasExistingRsvp ? "Update RSVP" : "SUBMIT"}

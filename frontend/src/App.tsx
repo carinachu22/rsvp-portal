@@ -7,11 +7,6 @@ import WeddingPage from "./pages/WeddingPage";
 const App = () => {
   const [guestAccess, setGuestAccess] = useState<Invitation | null>(null);
 
-  const handleChangeCode = () => {
-    localStorage.removeItem(ACCESS_STORAGE_KEY);
-    setGuestAccess(null);
-  };
-
   useEffect(() => {
     const savedAccess = localStorage.getItem(ACCESS_STORAGE_KEY);
 
