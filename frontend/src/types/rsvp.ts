@@ -1,20 +1,14 @@
-export type RSVPGuest = {
+export type LunchGuestForm = {
+  invitedGuestId: string | null; // null = this is a +1
   name: string;
+  isPlusOne: boolean;
+  selected: boolean;
   dietaryPreference: string;
 };
 
-export type RSVP = {
-  mass: {
-    attending: boolean;
-  };
-
-  lunch: {
-    attending: boolean;
-    guests: RSVPGuest[];
-  };
-
-  dinner: {
-    attending: boolean;
-    guests: RSVPGuest[];
-  };
+export type DinnerGuestForm = {
+  invitedGuestId: string;
+  name: string;
+  selected: boolean;
+  dietaryPreference: string;
 };

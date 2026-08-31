@@ -11,7 +11,7 @@ const HomePage = () => {
     });
   }
   return (
-    <section className="flex flex-col items-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
+    <section className="flex flex-col items-center justify-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
       <h1 className="font-heading text-2xl">
         Carina & Jia Yue
       </h1>

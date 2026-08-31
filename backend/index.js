@@ -1,9 +1,11 @@
 const express = require('express');
+const cors = require('cors');
 const invitationsRouter = require('./routes/invitations');
 const rsvpsRouter = require('./routes/rsvp');
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 app.use('/invitations', invitationsRouter);
 app.use('/rsvp', rsvpsRouter);

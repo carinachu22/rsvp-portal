@@ -16,9 +16,7 @@ const WeddingPage= ({
   invitation: Invitation;
 }) => {
 
-const showDinner = invitation.guests.some(
-    (guest) => guest.dinner,
-  );
+const showDinner = invitation.hasDinnerAccess;
 
   const sectionIds = [
     "home",

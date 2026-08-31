@@ -1,4 +1,5 @@
 type ButtonProps = {
+  type?: React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
   children: React.ReactNode;
   variant?: "primary" | "secondary";
   className?: string;
@@ -6,6 +7,7 @@ type ButtonProps = {
 };
 
 const Button = ({
+  type = "button",
   children,
   variant = "primary",
   className='',
@@ -18,8 +20,9 @@ const Button = ({
 
   return (
     <button
+      type = {type}
       onClick={onClick}
-      className={`${variants[variant]} ${className}rounded-sm px-6 py-2 font-body text-body border`}
+      className={`${variants[variant]} ${className} rounded-sm px-6 py-2 font-body text-body border`}
     >
       {children}
     </button>
