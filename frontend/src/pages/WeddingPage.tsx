@@ -10,13 +10,16 @@ import RSVPSection from "../sections/RSVPSection";
 import { useNavigate } from "react-router-dom";
 import { SECTIONS } from "../routes";
 
-const WeddingPage= ({
+const WeddingPage = ({
   invitation,
+  onChangeCode,
 }: {
   invitation: Invitation;
+  onChangeCode: () => void;
 }) => {
 
 const showDinner = invitation.hasDinnerAccess;
+const guestName = invitation.invitedGuests[0]?.name ?? "there";
 
   const sectionIds = [
     "home",
@@ -47,12 +50,14 @@ const showDinner = invitation.hasDinnerAccess;
   return (
     <>
        <Navbar
-        activeSection={activeSection}
-        showDinner={showDinner}
-      />
+          activeSection={activeSection}
+          showDinner={showDinner}
+          guestName={guestName}
+          onChangeCode={onChangeCode}
+        />
       <div>
         <section id="home" className="scroll-mt-14 md:scroll-mt-16">
-          <HomeSection />
+          <HomeSection guestName={guestName} />
         </section>
 
         <section id="mass" className="scroll-mt-14 md:scroll-mt-16">

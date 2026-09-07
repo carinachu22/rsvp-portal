@@ -36,7 +36,7 @@ const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
         invitedGuests: data.invitedGuests,
       };
 
-      localStorage.setItem(ACCESS_STORAGE_KEY, JSON.stringify(access));
+      localStorage.setItem(ACCESS_STORAGE_KEY, enteredCode)
       onAccessGranted(access);
     } catch {
       setError("Something went wrong. Please check your connection and try again.");

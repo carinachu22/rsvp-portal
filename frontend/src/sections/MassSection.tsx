@@ -1,11 +1,17 @@
 import massPhoto from "../assets/images/massPhoto.png";
 
 const schedule = [
-  "10.00am registration opens",
-  "10.45am guests to be seated",
-  "11.00am mass commences",
+  "10.45am registration opens",
+  "11.15am guests to be seated",
+  "11.30am mass commences",
   "12.30pm lunch @ canteen",
 ];
+
+const VENUE_NAME = "Church of the Holy Spirit";
+const VENUE_ADDRESS = "248 Upper Thomson Road";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${VENUE_NAME}, ${VENUE_ADDRESS}`,
+)}`;
 
 const MassSection = () => {
   return (
@@ -28,13 +34,18 @@ const MassSection = () => {
           venue
         </h2>
 
-        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
-          Church of the Holy Spirit
-        </p>
+        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">{VENUE_NAME}</p>
 
-        <p className="mt-1 font-body text-xs sm:text-sm">
-          248 Upper Thomson Road
-        </p>
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+        >
+          {VENUE_ADDRESS}
+          <span aria-hidden="true">↗</span>
+        </a>
+
       </div>
 
       {/* Schedule */}

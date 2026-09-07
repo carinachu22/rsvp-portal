@@ -29,6 +29,8 @@ type ExistingRsvpResponse = {
   }[];
 };
 
+type ViewMode = "summary" | "form";
+
 function buildDefaultLunchGuests(invitation: Invitation): LunchGuestForm[] {
   return invitation.invitedGuests.map((g) => ({
     invitedGuestId: g.id,
@@ -103,6 +105,7 @@ function buildDinnerGuestsFromRsvp(
 
 const RSVPSection = ({ invitation }: RSVPSectionProps) => {
   const [loadingExisting, setLoadingExisting] = useState(true);
+  const [viewMode, setViewMode] = useState<ViewMode>("form")
   const [hasExistingRsvp, setHasExistingRsvp] = useState(false);
 
   const [massAttending, setMassAttending] = useState<boolean | null>(null);
@@ -115,7 +118,6 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   const [lunchGuests, setLunchGuests] = useState<LunchGuestForm[]>(() =>
     buildDefaultLunchGuests(invitation),
@@ -136,6 +138,7 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
 
         if (res.status === 404) {
           // No RSVP yet — keep the defaults already in state
+          setViewMode("form");
           return;
         }
 
@@ -155,8 +158,11 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
         setLunchGuests(buildLunchGuestsFromRsvp(invitation, data));
         setDinnerGuests(buildDinnerGuestsFromRsvp(invitation, data));
         setHasExistingRsvp(true);
+        setViewMode("summary");
+
       } catch {
         // Couldn't check — proceed with a blank form rather than blocking the guest
+        setViewMode("form");
       } finally {
         if (!cancelled) setLoadingExisting(false);
       }
@@ -260,7 +266,9 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
         return;
       }
 
-      setSubmitted(true);
+      setHasExistingRsvp(true);
+      setViewMode("summary");
+
     } catch {
       setSubmitError("Couldn't reach the server. Please check your connection and try again.");
     } finally {
@@ -269,22 +277,91 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
   };
 
   if (loadingExisting) {
-    return (
-      <section className="flex min-h-screen flex-col items-center justify-center bg-primary px-4 text-secondary">
-        <p className="font-body text-sm">Loading your RSVP...</p>
-      </section>
-    );
-  }
+  return (
+    <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
+      <div className="w-full max-w-sm animate-pulse border border-secondary/30 px-5 py-6 sm:px-7 sm:py-8">
+        <div className="flex flex-col items-center">
+          <div className="mb-2 h-10 w-10 rounded-full bg-secondary/10" />
+          <div className="h-6 w-32 bg-secondary/10" />
+          <div className="mt-2 h-3 w-48 bg-secondary/10" />
+        </div>
+        <div className="mt-8 space-y-3">
+          <div className="mx-auto h-3 w-24 bg-secondary/10" />
+          <div className="h-7 w-full bg-secondary/10" />
+          <div className="h-7 w-full bg-secondary/10" />
+          <div className="h-7 w-full bg-secondary/10" />
+        </div>
+      </div>
+      <p className="mt-4 font-body text-xs text-secondary/60">Checking for your RSVP...</p>
+    </section>
+  );
+}
+  if (viewMode === "summary") {
+  const attendingLunchGuests = lunchGuests.filter((g) => g.selected);
+  const attendingDinnerGuests = dinnerGuests.filter((g) => g.selected);
 
-  if (submitted) {
-    return (
-      <section className="flex min-h-screen flex-col items-center justify-center bg-primary px-4 text-secondary">
-        <p className="font-heading text-2xl">
-          {hasExistingRsvp ? "Your RSVP has been updated!" : "Thank you for your RSVP!"}
-        </p>
-      </section>
-    );
-  }
+  return (
+    <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
+      <div className="w-full max-w-sm border border-secondary px-5 py-6 sm:px-7 sm:py-8">
+        <div className="flex flex-col items-center text-center">
+          <img src={rsvpPhoto} alt="" className="w-40 sm:w-36" />
+          <h1 className="mt-2 font-heading text-2xl text-secondary sm:text-3xl">
+            you've already RSVP'd!
+          </h1>
+          <p className="mt-2 font-body text-xs text-secondary/70">
+            Here's what we have recorded
+          </p>
+        </div>
+
+        <div className="mt-6 space-y-5 font-body text-sm">
+          <div>
+            <p className="text-xs text-secondary/60">Submitted by</p>
+            <p className="mt-0.5">{name}</p>
+            <p className="text-xs text-secondary/70">{email} · {contactNumber}</p>
+          </div>
+
+          <div>
+            <p className="text-xs text-secondary/60">Mass</p>
+            <p className="mt-0.5">{massAttending ? "Attending" : "Not attending"}</p>
+          </div>
+
+          <div>
+            <p className="text-xs text-secondary/60">Lunch</p>
+            {lunchAttending && attendingLunchGuests.length > 0 ? (
+              <p className="mt-0.5">
+                {attendingLunchGuests.map((g) => (g.isPlusOne ? `${g.name} (+1)` : g.name)).join(", ")}
+              </p>
+            ) : (
+              <p className="mt-0.5">Not attending</p>
+            )}
+          </div>
+
+          {dinnerAvailable && (
+            <div>
+              <p className="text-xs text-secondary/60">Dinner</p>
+              {dinnerAttending && attendingDinnerGuests.length > 0 ? (
+                <p className="mt-0.5">{attendingDinnerGuests.map((g) => g.name).join(", ")}</p>
+              ) : (
+                <p className="mt-0.5">Not attending</p>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-7">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => setViewMode("form")}
+            className="h-10 w-full font-body text-xs"
+          >
+            Edit RSVP
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
 
   return (
     <section className="flex min-h-screen flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">

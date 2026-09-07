@@ -1,4 +1,4 @@
-import dinnerPhoto from "../assets/images/dinnerPhoto.png";
+import dinnerPhoto2 from "../assets/images/dinnerPhoto2.png";
 
 const schedule = [
   "6.30pm Guests to arrive",
@@ -6,14 +6,20 @@ const schedule = [
   "10.00pm End",
 ];
 
+const VENUE_NAME = "Empress";
+const VENUE_ADDRESS = "1 Empress Place, S(179555)";
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${VENUE_NAME}, ${VENUE_ADDRESS}`,
+)}`;
+
 const DinnerSection = () => {
   return (
     <section className="flex flex-col items-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
       {/* Dinner image */}
       <img
-        src={dinnerPhoto}
+        src={dinnerPhoto2}
         alt=""
-        className="mb-3 w-12 sm:w-14"
+        className="mb-3 w-44 sm:w-44 text-secondary"
       />
 
       {/* Title */}
@@ -27,13 +33,17 @@ const DinnerSection = () => {
           venue
         </h2>
 
-        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
-          Empress
-        </p>
+        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">{VENUE_NAME}</p>
 
-        <p className="mt-1 font-body text-xs sm:text-sm">
-          1 Empress Place, (S) 179555
-        </p>
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+        >
+          {VENUE_ADDRESS}
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       {/* Schedule */}
@@ -72,7 +82,7 @@ const DinnerSection = () => {
         </h2>
 
         <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
-          Smart Casual
+          not prettier than carina
         </p>
       </div>
     </section>
