@@ -17,6 +17,12 @@ const HomePage = ({ guestName }: HomeSectionProps) => {
   return (
     <section className="flex flex-col items-center justify-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
 
+      <p className="font-body text-sm">HELLO {guestName}!!!!!</p>
+
+      <p className="mt-3 mb-10 max-w-xs text-center font-body text-sm">
+        We'd love to invite you to come celebrate with us on a MOMENTOUS day
+      </p> 
+
       <h1 className="font-heading text-2xl">
         Carina & Jia Yue
       </h1>
@@ -24,7 +30,7 @@ const HomePage = ({ guestName }: HomeSectionProps) => {
       <img
         src={gettingMarriedPhoto}
         alt=""
-        className="my-8 w-40"
+        className="mb-2 w-52"
       />
 
       <p className="font-heading text-lg">
