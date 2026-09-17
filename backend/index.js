@@ -7,6 +7,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+app.get('/health', (req, res) => res.status(200).send('OK'));
 app.use('/invitations', invitationsRouter);
 app.use('/rsvp', rsvpsRouter);
 
