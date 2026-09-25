@@ -56,17 +56,17 @@ const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
             Invitation Code
           </label>
 
-          <input
+         <input
             id="invitation-code"
             type="text"
             value={code}
             onChange={(event) => {
-              setCode(event.target.value);
+              setCode(event.target.value.toUpperCase());
               setError("");
             }}
             placeholder="Enter your code"
             autoComplete="off"
-            className="mt-2 h-9 bg-input px-3 text-center font-body text-sm text-primary outline-none placeholder:text-primary/70 focus:ring-1 focus:ring-secondary"
+            className="mt-2 h-9 bg-input px-3 text-center font-body text-sm text-primary outline-none placeholder:text-primary/70 focus:ring-1 placeholder:normal-case focus:ring-secondary"
           />
 
           {error && <p className="mt-3 font-body text-xs">{error}</p>}
