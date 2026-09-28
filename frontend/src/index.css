@@ -42,3 +42,12 @@
     opacity: 1;
   }
 }
+
+@keyframes strip-slide {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

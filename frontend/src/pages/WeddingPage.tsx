@@ -7,9 +7,10 @@ import FAQSection from "../sections/FAQSection";
 import HomeSection from "../sections/HomeSection";
 import MassSection from "../sections/MassSection";
 import RSVPSection from "../sections/RSVPSection";
+import BooksSection from "../sections/BooksSection";
+import PhotostripSection from "../sections/PhotostripSection";
 import { useNavigate } from "react-router-dom";
 import { SECTIONS } from "../routes";
-import BooksSection from "../sections/BooksSection";
 
 const WeddingPage = ({
   invitation,
@@ -61,6 +62,10 @@ const guestName = invitation.invitedGuests[0]?.name ?? "there";
           <HomeSection guestName={guestName} />
         </section>
 
+         <section id="books" className="scroll-mt-14 md:scroll-mt-16">
+          <PhotostripSection />
+        </section>
+
         <section id="books" className="scroll-mt-14 md:scroll-mt-16">
           <BooksSection />
         </section>
@@ -76,7 +81,7 @@ const guestName = invitation.invitedGuests[0]?.name ?? "there";
         )}
 
         <section id="rsvp" className="scroll-mt-14 md:scroll-mt-16">
-          <RSVPSection invitation={invitation} />
+          <RSVPSection invitation={invitation} guestName={guestName} />
         </section>
 
         <section id="faq" className="scroll-mt-14 md:scroll-mt-16">

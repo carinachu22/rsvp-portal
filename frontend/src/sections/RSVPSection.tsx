@@ -8,6 +8,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type RSVPSectionProps = {
   invitation: Invitation;
+  guestName:string;
 };
 
 type ExistingRsvpResponse = {
@@ -103,7 +104,7 @@ function buildDinnerGuestsFromRsvp(
     });
 }
 
-const RSVPSection = ({ invitation }: RSVPSectionProps) => {
+const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
   const [loadingExisting, setLoadingExisting] = useState(true);
   const [viewMode, setViewMode] = useState<ViewMode>("form")
   const [hasExistingRsvp, setHasExistingRsvp] = useState(false);
@@ -112,9 +113,7 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
   const [lunchAttending, setLunchAttending] = useState<boolean | null>(null);
   const [dinnerAttending, setDinnerAttending] = useState<boolean | null>(null);
 
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -149,9 +148,7 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
         const data: ExistingRsvpResponse = await res.json();
         if (cancelled) return;
 
-        setName(data.submitterName);
         setEmail(data.submitterEmail);
-        setContactNumber(data.submitterPhone);
         setMassAttending(data.attendingMass);
         setLunchAttending(data.attendingLunch);
         setDinnerAttending(data.attendingDinner);
@@ -237,9 +234,8 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
     }
 
     const body = {
-      submitterName: name,
+      submitterName: guestName,
       submitterEmail: email,
-      submitterPhone: contactNumber,
       attendingMass: massAttending,
       lunchAttendees: selectedLunchGuests.map((g) =>
         g.isPlusOne
@@ -316,8 +312,8 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
         <div className="mt-6 space-y-5 font-body text-sm">
           <div>
             <p className="text-xs text-secondary/60">Submitted by</p>
-            <p className="mt-0.5">{name}</p>
-            <p className="text-xs text-secondary/70">{email} · {contactNumber}</p>
+            <p className="mt-0.5">{guestName}</p>
+            <p className="text-xs text-secondary/70">{email}</p>
           </div>
 
           <div>
@@ -385,28 +381,10 @@ const RSVPSection = ({ invitation }: RSVPSectionProps) => {
           <h2 className="text-center font-heading text-2xl text-secondary">your details</h2>
 
           <input
-            type="text"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Name*"
-            className="mt-2 h-7 w-full border-b border-secondary/30 bg-transparent px-1 text-center font-body text-xs text-secondary outline-none placeholder:text-secondary/70 focus:border-secondary"
-            required
-          />
-
-          <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Email Address*"
-            className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 text-center font-body text-xs text-secondary outline-none placeholder:text-secondary/70 focus:border-secondary"
-            required
-          />
-
-          <input
-            type="tel"
-            value={contactNumber}
-            onChange={(event) => setContactNumber(event.target.value)}
-            placeholder="Contact Number*"
             className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 text-center font-body text-xs text-secondary outline-none placeholder:text-secondary/70 focus:border-secondary"
             required
           />
