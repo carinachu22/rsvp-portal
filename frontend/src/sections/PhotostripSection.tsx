@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 // import photoOne from "../assets/images/stripPhotoOne.jpg"; // add your real photos, then reference them below
 import engagedPhoto from "../assets/images/engagedPhoto.jpg"
 import yataPhoto from "../assets/images/yataPhoto.jpg"
-import projectorPhoto from "../assets/images/projectorPhoto.jpg"
 import graduatedPhoto from "../assets/images/graduatedPhoto.jpg"
 import ldrOverPhoto from "../assets/images/ldrLegoPhoto.jpg"
 
