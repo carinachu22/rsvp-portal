@@ -11,7 +11,7 @@ router.get('/:code', async (req, res) => {
 
   const { data: rsvp, error } = await supabase
     .from('rsvps')
-    .select('id, submitter_name, submitter_email, submitter_phone, attending_mass, submitted_at, updated_at')
+    .select('id, submitter_name, submitter_email, attending_mass, submitted_at, updated_at')
     .eq('invitation_id', invitation.id)
     .maybeSingle();
 
@@ -31,7 +31,6 @@ router.get('/:code', async (req, res) => {
   res.json({
     submitterName: rsvp.submitter_name,
     submitterEmail: rsvp.submitter_email,
-    submitterPhone: rsvp.submitter_phone,
     attendingMass: rsvp.attending_mass,
     attendingLunch: lunchAttendees.length > 0,
     attendingDinner: dinnerAttendees.length > 0,
@@ -58,7 +57,7 @@ router.post('/:code', async (req, res) => {
   const errors = validateRsvpPayload(invitation, req.body);
   if (errors.length > 0) return res.status(400).json({ errors });
 
-  const { submitterName, submitterEmail, submitterPhone, attendingMass } = req.body;
+  const { submitterName, submitterEmail, attendingMass } = req.body;
 
   const { data: newRsvp, error } = await supabase
     .from('rsvps')
@@ -66,7 +65,6 @@ router.post('/:code', async (req, res) => {
       invitation_id: invitation.id,
       submitter_name: submitterName,
       submitter_email: submitterEmail,
-      submitter_phone: submitterPhone,
       attending_mass: attendingMass,
     })
     .select('id').single();
@@ -95,7 +93,6 @@ router.put('/:code', async (req, res) => {
     .update({
       submitter_name: submitterName,
       submitter_email: submitterEmail,
-      submitter_phone: submitterPhone,
       attending_mass: attendingMass,
       updated_at: new Date().toISOString(),
     })
