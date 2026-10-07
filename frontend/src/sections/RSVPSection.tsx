@@ -328,7 +328,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
             <div className="h-7 w-full bg-secondary/10" />
           </div>
         </div>
-        <p className="mt-4 font-body text-xs text-secondary/60">
+        <p className="mt-4 font-body text-secondary/60">
           Checking for your RSVP...
         </p>
       </section>
@@ -417,7 +417,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         <div className="flex flex-col items-center">
           <img src={rsvpPhoto} alt="" className="w-40" />
           <h1 className="mt-2 font-heading text-3xl text-secondary">RSVP!!!</h1>
-          <p className="mt-2 text-center font-body text-xs text-secondary">
+          <p className="mt-2 text-center font-body text-secondary">
             {hasExistingRsvp
               ? "You've already responded — feel free to make changes below."
               : "Kindly respond by 12 Dec 2026"}
@@ -435,7 +435,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Email Address*"
-            className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 text-center font-body text-xs text-secondary outline-none placeholder:text-secondary/70 focus:border-secondary"
+            className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 text-center font-body text-secondary outline-none placeholder:text-secondary/70 focus:border-secondary"
             required
           />
         </div>
@@ -493,7 +493,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
           {lunchAttending && (
             <div className="mt-4 text-left">
-              <p className="font-body text-xs text-secondary">
+              <p className="font-body text-secondary">
                 Who will be joining us?
               </p>
 
@@ -501,7 +501,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                 {lunchGuests.map((guest, index) => (
                   <div key={index}>
                     <div className="flex items-center justify-between">
-                      <label className="flex items-center gap-2 font-body text-xs text-secondary">
+                      <label className="flex items-center gap-2 font-body text-secondary">
                         <input
                           type="checkbox"
                           checked={guest.selected}
@@ -514,7 +514,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                         <Button
                           type="button"
                           onClick={() => removeLunchPlusOne(index)}
-                          className="font-body text-[10px] underline"
+                          className="font-body text-xs"
                         >
                           Remove
                         </Button>
@@ -529,7 +529,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                           updateLunchGuest(index, "name", event.target.value)
                         }
                         placeholder="Name"
-                        className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
+                        className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-secondary outline-none placeholder:text-secondary/60"
                       />
                     )}
 
@@ -545,7 +545,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                           )
                         }
                         placeholder="Dietary preference"
-                        className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
+                        className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-secondary outline-none placeholder:text-secondary/60"
                       />
                     )}
                   </div>
@@ -557,9 +557,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                 <Button
                   type="button"
                   onClick={addLunchPlusOne}
-                  className="mt-2 font-body text-xs underline"
+                  className="mt-2 font-body text-secondary text-xs"
                 >
-                  + Add guest
+                  Add guest
                 </Button>
               )}
             </div>
@@ -593,14 +593,14 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
             {dinnerAttending && (
               <div className="mt-4 text-left">
-                <p className="font-body text-xs text-secondary">
+                <p className="font-body text-secondary">
                   Who will be joining us?
                 </p>
 
                 <div className="mt-2 space-y-3">
                   {dinnerGuests.map((guest, index) => (
                     <div key={index}>
-                      <label className="flex items-center gap-2 font-body text-xs text-secondary">
+                      <label className="flex items-center gap-2 font-body text-secondary">
                         <input
                           type="checkbox"
                           checked={guest.selected}
@@ -621,7 +621,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                             )
                           }
                           placeholder="Dietary preference"
-                          className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
+                          className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-secondary outline-none placeholder:text-secondary/60"
                         />
                       )}
                     </div>
@@ -635,7 +635,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         {/* ================= SUBMIT ================= */}
         <div className="mt-7 flex justify-center">
           {submitError && (
-            <p className="mb-2 text-center font-body text-xs text-red-600">
+            <p className="mb-2 text-center font-body text-secondary text-red-600">
               {submitError}
             </p>
           )}

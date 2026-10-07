@@ -93,7 +93,7 @@ const AddBookForm = ({ onClose, onSubmitted }: AddBookFormProps) => {
               value={bookTitle}
               onChange={(e) => setBookTitle(e.target.value)}
               placeholder="Book title*"
-              className="mt-4 h-8 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-sm text-secondary outline-none placeholder:text-secondary/50 focus:border-secondary"
+              className="mt-4 h-8 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-sm outline-none placeholder:text-secondary/50 focus:border-secondary"
               required
             />
 
@@ -102,11 +102,11 @@ const AddBookForm = ({ onClose, onSubmitted }: AddBookFormProps) => {
               onChange={(e) => setThoughts(e.target.value)}
               placeholder="Why do you love it?"
               rows={3}
-              className="mt-3 w-full resize-none border border-secondary/30 bg-transparent px-2 py-1.5 font-body text-sm text-secondary outline-none placeholder:text-secondary/50 focus:border-secondary"
+              className="mt-3 w-full resize-none border border-secondary/30 bg-transparent px-2 py-1.5 font-body text-sm outline-none placeholder:text-secondary/50 focus:border-secondary"
             />
 
-            <label className="mt-3 block font-body text-xs text-secondary/70">
-              Cover photo (highly recommended for aesthetics)
+            <label className="mt-3 block font-body text-sm text-secondary/70">
+              Upload the book cover (for the aesthetics)
               <input
                 type="file"
                 accept="image/*"
@@ -115,7 +115,7 @@ const AddBookForm = ({ onClose, onSubmitted }: AddBookFormProps) => {
               />
             </label>
 
-            <label className="mt-3 flex items-center gap-2 font-body text-xs text-secondary">
+            <label className="mt-3 flex items-center gap-2 font-body text-sm">
               <input
                 type="checkbox"
                 checked={isAnonymous}
@@ -129,10 +129,12 @@ const AddBookForm = ({ onClose, onSubmitted }: AddBookFormProps) => {
                 type="text"
                 value={submittedBy}
                 onChange={(e) => setSubmittedBy(e.target.value)}
-                placeholder="Your name (optional)"
-                className="mt-3 h-8 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-sm text-secondary outline-none placeholder:text-secondary/50 focus:border-secondary"
+                placeholder="Your name (optional but it'll be cool if you leave it)"
+                className="mt-3 h-8 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs outline-none placeholder:text-secondary/50 focus:border-secondary"
               />
             )}
+
+            {isAnonymous && (<p className = "font-body text-xs">boo</p>)}
 
 
             {error && (
