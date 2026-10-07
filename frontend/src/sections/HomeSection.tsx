@@ -33,13 +33,13 @@ const guestNames = formatGuestNames(guests)
         We'd love to invite you to come celebrate with us on a momentous day!!!
       </p>
 
-      <h1 className="font-heading text-2xl">Carina & Jia Yue</h1>
+      <h1 className="font-heading text-3xl">Carina & Jia Yue</h1>
 
-      <img src={gettingMarriedPhoto} alt="" className="mb-2 w-60" />
+      <img src={gettingMarriedPhoto} alt="" className="mb-8 w-80" />
 
-      <p className="font-heading text-lg">3 April 2027</p>
+      <p className="font-heading text-3xl">3 April 2027</p>
 
-      <p className="mt-2 font-body text-sm">Save the date!</p>
+      <p className="mt-2 font-body text-secondary">Save the date!</p>
 
       <div className="mt-8 flex gap-2">
         <Button
