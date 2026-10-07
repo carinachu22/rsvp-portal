@@ -12,7 +12,7 @@ import AddBookForm from "../components/AddBookForm";
 import Button from "../components/Button";
 
 import jyChild from "../assets/images/jyChild.jpg";
-import jyNow from "../assets/images/jyNow.jpg";
+import jyNow from "../assets/images/jyNow.png";
 import carinaChild from "../assets/images/carinaChild.jpg";
 import carinaNow from "../assets/images/carinaNow.jpg";
 
