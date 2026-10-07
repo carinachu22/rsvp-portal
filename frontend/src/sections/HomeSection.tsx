@@ -1,11 +1,13 @@
 import gettingMarriedPhoto from "../assets/images/gettingMarriedPhoto.png";
 import Button from "../components/Button";
+import type { InvitedGuest } from "../access";
+
 
 type HomeSectionProps = {
-  guestName: string;
+  guests: InvitedGuest[]
 };
 
-const HomePage = ({ guestName }: HomeSectionProps) => {
+const HomePage = ({ guests }: HomeSectionProps) => {
   const handleSectionNavigate = (sectionId: any) => {
     const section = document.getElementById(sectionId);
 
@@ -14,17 +16,26 @@ const HomePage = ({ guestName }: HomeSectionProps) => {
       block: "start",
     });
   };
+
+function formatGuestNames(guests: InvitedGuest[]): string {
+  if (guests.length === 1) {
+    return guests[0].name;
+  }
+  return guests.map((guest) => guest.name).join(" & ");
+}
+
+const guestNames = formatGuestNames(guests)
   return (
     <section className="flex flex-col items-center justify-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
-      <p className="font-body text-sm">HELLO {guestName}!!!!!</p>
+      <p className="font-body text-secondary">HELLO {guestNames}!!</p>
 
-      <p className="mt-3 mb-10 max-w-xs text-center font-body text-sm">
-        We'd love to invite you to come celebrate with us on a MOMENTOUS day
+      <p className="mt-3 mb-10 max-w-xs text-center font-body text-secondary">
+        We'd love to invite you to come celebrate with us on a momentous day!!!
       </p>
 
       <h1 className="font-heading text-2xl">Carina & Jia Yue</h1>
 
-      <img src={gettingMarriedPhoto} alt="" className="mb-2 w-52" />
+      <img src={gettingMarriedPhoto} alt="" className="mb-2 w-60" />
 
       <p className="font-heading text-lg">3 April 2027</p>
 

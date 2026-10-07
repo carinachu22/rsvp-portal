@@ -26,7 +26,7 @@ const MassSection = () => {
       <div className="mt-7 text-center sm:mt-9">
         <h2 className="font-heading text-xl sm:text-2xl">venue</h2>
 
-        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
+        <p className="mt-4 font-body text-secondary sm:mt-5">
           {VENUE_NAME}
         </p>
 
@@ -34,7 +34,7 @@ const MassSection = () => {
           href={MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
         >
           {VENUE_ADDRESS}
           <span aria-hidden="true">↗</span>
@@ -58,7 +58,7 @@ const MassSection = () => {
                 <div className="z-10 h-3 w-3 shrink-0 rounded-full border border-secondary bg-primary" />
 
                 {/* Schedule text */}
-                <p className="font-body text-sm sm:text-base">{item}</p>
+                <p className="font-body text-secondary">{item}</p>
               </div>
             ))}
           </div>
@@ -69,7 +69,7 @@ const MassSection = () => {
       <div className="mt-10 text-center sm:mt-12">
         <h2 className="font-heading text-xl sm:text-2xl">dress code</h2>
 
-        <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
+        <p className="mt-5 font-body text-secondary sm:mt-6">
           Smart Casual
         </p>
       </div>

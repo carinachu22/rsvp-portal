@@ -15,7 +15,7 @@ const DinnerSection = () => {
       <img
         src={dinnerPhoto2}
         alt=""
-        className="mb-3 w-44 sm:w-44 text-secondary"
+        className="mb-3 w-52 text-secondary"
       />
 
       {/* Title */}
@@ -33,7 +33,7 @@ const DinnerSection = () => {
           href={MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
         >
           {VENUE_ADDRESS}
           <span aria-hidden="true">↗</span>
@@ -57,7 +57,7 @@ const DinnerSection = () => {
                 <div className="z-10 h-3 w-3 shrink-0 rounded-full border border-secondary bg-primary" />
 
                 {/* Schedule text */}
-                <p className="font-body text-sm sm:text-base">{item}</p>
+                <p className="font-body text-secondary">{item}</p>
               </div>
             ))}
           </div>
@@ -68,8 +68,8 @@ const DinnerSection = () => {
       <div className="mt-10 text-center sm:mt-12">
         <h2 className="font-heading text-xl sm:text-2xl">dress code</h2>
 
-        <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
-          not prettier than carina
+        <p className="mt-5 font-body text-secondary sm:mt-6">
+          not prettier than the bride
         </p>
       </div>
     </section>

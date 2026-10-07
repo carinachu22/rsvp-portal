@@ -167,10 +167,10 @@ const BooksSection = () => {
   return (
     <section className="relative flex min-h-screen flex-col items-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
       <h1 className="font-heading text-3xl sm:text-4xl">our shelf</h1>
-      <p className="mt-3 max-w-xs text-center font-body text-sm">
+      <p className="mt-2 max-w-xs text-center font-body text-secondary">
         A few books we love, add yours too!
       </p>
-      <p className="mt-2 max-w-xs text-center font-body text-sm italic">
+      <p className="mt-2 max-w-xs text-center font-body text-secondary italic">
         "When I found out that you read, you ticked a big green box" - jia yue 2022
       </p>
 

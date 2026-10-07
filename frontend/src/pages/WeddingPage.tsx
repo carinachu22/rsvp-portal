@@ -53,7 +53,7 @@ const WeddingPage = ({
       />
       <div>
         <section id="home" className="scroll-mt-14 md:scroll-mt-16">
-          <HomeSection guestName={guestName} />
+          <HomeSection guests = {invitation.invitedGuests} />
         </section>
 
         <section id="books" className="scroll-mt-14 md:scroll-mt-16">

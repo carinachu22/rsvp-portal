@@ -342,7 +342,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
       <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
         <div className="w-full max-w-sm border border-secondary px-5 py-6 sm:px-7 sm:py-8">
           <div className="flex flex-col items-center text-center">
-            <img src={rsvpPhoto} alt="" className="w-40 sm:w-36" />
+            <img src={rsvpPhoto} alt="" className="w-40" />
             <h1 className="mt-2 font-heading text-2xl text-secondary sm:text-3xl">
               you've already RSVP'd!
             </h1>
@@ -415,7 +415,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
       >
         {/* ================= HEADER ================= */}
         <div className="flex flex-col items-center">
-          <img src={rsvpPhoto} alt="" className="w-24 sm:w-28" />
+          <img src={rsvpPhoto} alt="" className="w-40" />
           <h1 className="mt-2 font-heading text-3xl text-secondary">RSVP!!!</h1>
           <p className="mt-2 text-center font-body text-xs text-secondary">
             {hasExistingRsvp

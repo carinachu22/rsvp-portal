@@ -106,7 +106,7 @@ const AddBookForm = ({ onClose, onSubmitted }: AddBookFormProps) => {
             />
 
             <label className="mt-3 block font-body text-xs text-secondary/70">
-              Cover photo (optional)
+              Cover photo (highly recommended for aesthetics)
               <input
                 type="file"
                 accept="image/*"
