@@ -343,30 +343,30 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         <div className="w-full max-w-sm border border-secondary px-5 py-6 sm:px-7 sm:py-8">
           <div className="flex flex-col items-center text-center">
             <img src={rsvpPhoto} alt="" className="w-40" />
-            <h1 className="mt-2 font-heading text-2xl text-secondary sm:text-3xl">
+            <h1 className="mt-2 font-heading text-2xl text-secondary ">
               you've already RSVP'd!
             </h1>
-            <p className="mt-2 font-body text-xs text-secondary/70">
+            <p className="mt-2 font-body text-secondary">
               Here's what we have recorded
             </p>
           </div>
 
-          <div className="mt-6 space-y-5 font-body text-sm">
+          <div className="mt-6 space-y-5 font-body text-secondary">
             <div>
-              <p className="text-xs text-secondary/60">Submitted by</p>
+              <p className="text-secondary/60">Submitted by</p>
               <p className="mt-0.5">{guestName}</p>
-              <p className="text-xs text-secondary/70">{email}</p>
+              <p className="mt-0.5">{email}</p>
             </div>
 
             <div>
-              <p className="text-xs text-secondary/60">Mass</p>
+              <p className="text-secondary/60">Mass</p>
               <p className="mt-0.5">
                 {massAttending ? "Attending" : "Not attending"}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-secondary/60">Lunch</p>
+              <p className="text-secondary/60">Lunch</p>
               {lunchAttending && attendingLunchGuests.length > 0 ? (
                 <p className="mt-0.5">
                   {attendingLunchGuests
@@ -380,7 +380,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
             {dinnerAvailable && (
               <div>
-                <p className="text-xs text-secondary/60">Dinner</p>
+                <p className="text-secondary/60">Dinner</p>
                 {dinnerAttending && attendingDinnerGuests.length > 0 ? (
                   <p className="mt-0.5">
                     {attendingDinnerGuests.map((g) => g.name).join(", ")}
@@ -397,7 +397,7 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
               type="button"
               variant="secondary"
               onClick={() => setViewMode("form")}
-              className="h-10 w-full font-body text-xs"
+              className="h-10 w-full font-body"
             >
               Edit RSVP
             </Button>

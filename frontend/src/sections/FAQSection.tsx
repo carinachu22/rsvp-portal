@@ -12,78 +12,67 @@ type FAQ = {
   dinnerAnswer?: React.ReactNode;
 };
 
-const PICKUP_POINT_ADDRESS =
-  "The Arts House At The Old Parliament,1 Old Parliament Lane 179429";
-const PICKUP_POINT_MAPS_URL =
-  "https://www.google.com/maps/place/The+Arts+House+at+the+Old+Parliament/@1.2886165,103.8485362,17z/data=!3m2!4b1!5s0x31da1909fb8c2a75:0x1d36079b09830d00!4m6!3m5!1s0x31da1909f441d265:0xe3a5b3f1fa3f904!8m2!3d1.2886111!4d103.8511111!16zL20vMDdsanNu?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D";
-const PARLIAMENT_CARPARK_ADDRESS = "Parliament House Car Park";
-const PARLIAMENT_CARPARK_MAPS_URL =
-  "https://www.google.com/maps/place/Parliament+House+Car+Park/@1.2898145,103.849991,19z/data=!4m6!3m5!1s0x31da1909fea45187:0x79d14a21d801ab31!8m2!3d1.2897188!4d103.850522!16s%2Fg%2F11tjbvhllv?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D";
-const SIX_BATTERY_ADDRESS = "Six Battery Road";
-const SIX_BATTERY_URL =
-  "https://www.google.com/maps/place/Six+Battery+Road/@1.285506,103.8513147,20.05z/data=!3m1!5s0x31da1908e9d08e87:0xf950da0e589f0aa5!4m6!3m5!1s0x31da190969fd9013:0xfcdfb9c8894a6e2b!8m2!3d1.28544!4d103.8518701!16s%2Fg%2F1pt_ykzn8?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D";
+const PICKUP_POINT_ADDRESS="The Arts House At The Old Parliament,1 Old Parliament Lane 179429"
+const PICKUP_POINT_MAPS_URL="https://www.google.com/maps/place/The+Arts+House+at+the+Old+Parliament/@1.2886165,103.8485362,17z/data=!3m2!4b1!5s0x31da1909fb8c2a75:0x1d36079b09830d00!4m6!3m5!1s0x31da1909f441d265:0xe3a5b3f1fa3f904!8m2!3d1.2886111!4d103.8511111!16zL20vMDdsanNu?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D"
+const PARLIAMENT_CARPARK_ADDRESS="Parliament House Car Park"
+const PARLIAMENT_CARPARK_MAPS_URL="https://www.google.com/maps/place/Parliament+House+Car+Park/@1.2898145,103.849991,19z/data=!4m6!3m5!1s0x31da1909fea45187:0x79d14a21d801ab31!8m2!3d1.2897188!4d103.850522!16s%2Fg%2F11tjbvhllv?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D"
+const SIX_BATTERY_ADDRESS="Six Battery Road"
+const SIX_BATTERY_URL="https://www.google.com/maps/place/Six+Battery+Road/@1.285506,103.8513147,20.05z/data=!3m1!5s0x31da1908e9d08e87:0xf950da0e589f0aa5!4m6!3m5!1s0x31da190969fd9013:0xfcdfb9c8894a6e2b!8m2!3d1.28544!4d103.8518701!16s%2Fg%2F1pt_ykzn8?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D"
 
 const DinnerParkingAnswer = () => (
   <div className="space-y-4">
     <div>
-      <p className="font-body font-bold ">Parking</p>
+
+      <p className="font-heading text-xl ">Parking</p>
       <ul className="mt-1 space-y-2 font-body leading-relaxed">
         <li>
-          <a
-            href={PARLIAMENT_CARPARK_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
-          >
-            {PARLIAMENT_CARPARK_ADDRESS} ($2.43 for 4hrs after 6pm Saturday)
-          </a>
+         <a
+          href={PARLIAMENT_CARPARK_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+        >
+          {PARLIAMENT_CARPARK_ADDRESS} 
+        </a>
+        <p className = "font-body text-secondary">($2.43 for 4hrs after 6pm Saturday)</p>
         </li>
         <li>
           <a
-            href={SIX_BATTERY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
-          >
-            {SIX_BATTERY_ADDRESS} (Formerly standard chartered building, $3.80
-            per entry on Saturday)
-          </a>
+          href={SIX_BATTERY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+        >
+          {SIX_BATTERY_ADDRESS} 
+          
+        </a>
+        <p className = "font-body text-secondary">(Formerly standard chartered building, $3.80 per entry on Saturday)</p>
         </li>
+
       </ul>
     </div>
 
     <div>
-      <p className="font-body text-sm font-bold sm:text-base">
-        Taxi & Car Pick-Up/Drop-Off Points
-      </p>
-      <p className="font-body text-xs">
-        We highly recommend to dropoff the guests here before parking,
-        especially the elderly or if it's raining.
-      </p>
-
+      <p className="font-heading text-xl">Taxi & Car Drop-Off Point</p>
       <a
-        href={PICKUP_POINT_MAPS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-1 inline-flex items-center font-body text-xs underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
-      >
-        {PICKUP_POINT_ADDRESS}
-      </a>
+          href={PICKUP_POINT_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+        >
+          {PICKUP_POINT_ADDRESS}
+        </a>
+      <p className="font-body text-secondary">We highly recommend to dropoff the guests here before parking, especially the elderly or if it's raining.</p>
+
+      
     </div>
 
     <div>
-      <p className="font-body text-sm font-bold sm:text-base">
-        Public Transport
-      </p>
-      <p className="mt-1 font-body text-xs">
-        MRT @ Raffles Place Station, Exit H — 5 min walk
-      </p>
+      <p className="font-heading text-xl">Public Transport</p>
+      <p className="mt-1 font-body text-secondary">MRT @ Raffles Place Station, Exit H — 5 min walk</p>
     </div>
-    <p className="font-body text-sm">
-      {" "}
-      **Note that there is no fully sheltered path to the restaurant, do bring
-      an umbrella if its rainy or really hot!{" "}
-    </p>
+    <p className="font-body text-secondary"> **Note that there is no fully sheltered path to the restaurant, do bring an umbrella if its rainy or really hot! </p>
+
   </div>
 );
 
@@ -95,13 +84,11 @@ const faqs: FAQ[] = [
   },
   {
     question: "Where is the lunch at?",
-    answer:
-      "Lunch will be held at the church canteen with catering and coffee!",
+    answer: "Lunch will be held at the church canteen with catering and coffee!",
   },
   {
     question: "Transport to the church?",
-    answer:
-      "There are lots of parking spaces available directly at the church venue. The church is directly connected to the Brown Line Upper Thomson MRT, Exit 3.",
+    answer: "There are lots of parking spaces available directly at the church venue. The church is directly connected to the Brown Line Upper Thomson MRT, Exit 3.",
   },
   {
     question: "Where to park for the dinner venue?",
@@ -123,10 +110,7 @@ const FAQSection = ({ invitation }: FAQSectionProps) => {
     .filter((faq) => !faq.dinnerOnly || invitation.hasDinnerAccess)
     .map((faq) => ({
       ...faq,
-      answer:
-        invitation.hasDinnerAccess && faq.dinnerAnswer
-          ? faq.dinnerAnswer
-          : faq.answer,
+      answer: invitation.hasDinnerAccess && faq.dinnerAnswer ? faq.dinnerAnswer : faq.answer,
     }));
 
   const toggleFAQ = (index: number) => {
@@ -151,21 +135,15 @@ const FAQSection = ({ invitation }: FAQSectionProps) => {
                 onClick={() => toggleFAQ(index)}
                 className="flex w-full items-center justify-between gap-4 py-5 text-left"
               >
-                <span className="font-body text-sm sm:text-base">
-                  {faq.question}
-                </span>
-                <span className="shrink-0 font-body text-lg">
-                  {isOpen ? "−" : "+"}
-                </span>
+                <span className="font-body text-secondary font-bold">{faq.question}</span>
+                <span className="shrink-0 font-body text-lg">{isOpen ? "−" : "+"}</span>
               </button>
 
               {/* Answer */}
               {isOpen && (
                 <div className="pb-5 pr-6">
                   {typeof faq.answer === "string" ? (
-                    <p className="font-body text-sm leading-relaxed sm:text-base">
-                      {faq.answer}
-                    </p>
+                    <p className="font-body text-secondary leading-relaxed">{faq.answer}</p>
                   ) : (
                     faq.answer
                   )}
