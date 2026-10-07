@@ -19,9 +19,8 @@ const WeddingPage = ({
   invitation: Invitation;
   onChangeCode: () => void;
 }) => {
-
-const showDinner = invitation.hasDinnerAccess;
-const guestName = invitation.invitedGuests[0]?.name ?? "there";
+  const showDinner = invitation.hasDinnerAccess;
+  const guestName = invitation.invitedGuests[0]?.name ?? "there";
 
   const sectionIds = [
     "home",
@@ -31,38 +30,33 @@ const guestName = invitation.invitedGuests[0]?.name ?? "there";
     "faq",
   ];
 
-
   const navigate = useNavigate();
   const activeSection = useActiveSection(sectionIds);
 
   useEffect(() => {
-      const section = SECTIONS.find(
-        (section) => section.id === activeSection,
-      );
+    const section = SECTIONS.find((section) => section.id === activeSection);
 
-      if (section) {
-        navigate(section.path, {
-          replace: true,
-        });
-      }
-    }, [activeSection, navigate]);
-
-
+    if (section) {
+      navigate(section.path, {
+        replace: true,
+      });
+    }
+  }, [activeSection, navigate]);
 
   return (
     <>
-       <Navbar
-          activeSection={activeSection}
-          showDinner={showDinner}
-          guestName={guestName}
-          onChangeCode={onChangeCode}
-        />
+      <Navbar
+        activeSection={activeSection}
+        showDinner={showDinner}
+        guestName={guestName}
+        onChangeCode={onChangeCode}
+      />
       <div>
         <section id="home" className="scroll-mt-14 md:scroll-mt-16">
           <HomeSection guestName={guestName} />
         </section>
 
-         <section id="books" className="scroll-mt-14 md:scroll-mt-16">
+        <section id="books" className="scroll-mt-14 md:scroll-mt-16">
           <PhotostripSection />
         </section>
 
@@ -92,4 +86,4 @@ const guestName = invitation.invitedGuests[0]?.name ?? "there";
   );
 };
 
-export default WeddingPage
+export default WeddingPage;

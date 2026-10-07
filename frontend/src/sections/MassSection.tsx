@@ -17,24 +17,18 @@ const MassSection = () => {
   return (
     <section className="flex flex-col items-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
       {/* Church image */}
-      <img
-        src={massPhoto}
-        alt=""
-        className="mb-3 w-10 sm:w-12"
-      />
+      <img src={massPhoto} alt="" className="mb-3 w-10 sm:w-12" />
 
       {/* Title */}
-      <h1 className="font-heading text-3xl sm:text-4xl">
-        wedding mass
-      </h1>
+      <h1 className="font-heading text-3xl sm:text-4xl">wedding mass</h1>
 
       {/* Venue */}
       <div className="mt-7 text-center sm:mt-9">
-        <h2 className="font-heading text-xl sm:text-2xl">
-          venue
-        </h2>
+        <h2 className="font-heading text-xl sm:text-2xl">venue</h2>
 
-        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">{VENUE_NAME}</p>
+        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
+          {VENUE_NAME}
+        </p>
 
         <a
           href={MAPS_URL}
@@ -45,7 +39,6 @@ const MassSection = () => {
           {VENUE_ADDRESS}
           <span aria-hidden="true">↗</span>
         </a>
-
       </div>
 
       {/* Schedule */}
@@ -60,17 +53,12 @@ const MassSection = () => {
 
           <div className="space-y-4 sm:space-y-5">
             {schedule.map((item) => (
-              <div
-                key={item}
-                className="relative flex items-center gap-5"
-              >
+              <div key={item} className="relative flex items-center gap-5">
                 {/* Timeline circle */}
                 <div className="z-10 h-3 w-3 shrink-0 rounded-full border border-secondary bg-primary" />
 
                 {/* Schedule text */}
-                <p className="font-body text-sm sm:text-base">
-                  {item}
-                </p>
+                <p className="font-body text-sm sm:text-base">{item}</p>
               </div>
             ))}
           </div>
@@ -79,9 +67,7 @@ const MassSection = () => {
 
       {/* Dress code */}
       <div className="mt-10 text-center sm:mt-12">
-        <h2 className="font-heading text-xl sm:text-2xl">
-          dress code
-        </h2>
+        <h2 className="font-heading text-xl sm:text-2xl">dress code</h2>
 
         <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
           Smart Casual

@@ -52,7 +52,9 @@ const Navbar = ({
               type="button"
               onClick={() => handleNavigation(link.id)}
               className={`font-body text-sm transition-opacity ${
-                activeSection === link.id ? "font-bold" : "opacity-70 hover:opacity-100"
+                activeSection === link.id
+                  ? "font-bold"
+                  : "opacity-70 hover:opacity-100"
               }`}
             >
               {link.label}
@@ -61,7 +63,9 @@ const Navbar = ({
 
           {/* Guest identity + change code, separated from nav links */}
           <div className="flex items-center gap-3 border-l border-secondary/20 pl-6">
-            <span className="font-body text-sm opacity-70">Hello {guestName}!!</span>
+            <span className="font-body text-sm opacity-70">
+              Hello {guestName}!!
+            </span>
             <button
               type="button"
               onClick={onChangeCode}
@@ -85,7 +89,9 @@ const Navbar = ({
               isOpen ? "translate-y-2 rotate-45" : ""
             }`}
           />
-          <span className={`h-0.5 w-6 bg-secondary transition-opacity ${isOpen ? "opacity-0" : ""}`} />
+          <span
+            className={`h-0.5 w-6 bg-secondary transition-opacity ${isOpen ? "opacity-0" : ""}`}
+          />
           <span
             className={`h-0.5 w-6 bg-secondary transition-transform ${
               isOpen ? "-translate-y-2 -rotate-45" : ""
@@ -99,7 +105,9 @@ const Navbar = ({
         <div className="border-t border-secondary/20 bg-primary px-6 pb-5 pt-2 md:hidden">
           {/* Guest identity + change code, shown above the links on mobile */}
           <div className="flex items-center justify-between border-b border-secondary/20 py-3">
-            <span className="font-body text-sm opacity-70">Hello {guestName}!!</span>
+            <span className="font-body text-sm opacity-70">
+              Hello {guestName}!!
+            </span>
             <button
               type="button"
               onClick={onChangeCode}

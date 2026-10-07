@@ -1,10 +1,6 @@
 import dinnerPhoto2 from "../assets/images/dinnerPhoto2.png";
 
-const schedule = [
-  "6.30pm Guests to arrive",
-  "7.00pm Walk-in",
-  "10.00pm End",
-];
+const schedule = ["6.30pm Guests to arrive", "7.00pm Walk-in", "10.00pm End"];
 
 const VENUE_NAME = "Empress";
 const VENUE_ADDRESS = "1 Empress Place, S(179555)";
@@ -23,17 +19,15 @@ const DinnerSection = () => {
       />
 
       {/* Title */}
-      <h1 className="font-heading text-3xl sm:text-4xl">
-        dinner
-      </h1>
+      <h1 className="font-heading text-3xl sm:text-4xl">dinner</h1>
 
       {/* Venue */}
       <div className="mt-7 text-center sm:mt-9">
-        <h2 className="font-heading text-xl sm:text-2xl">
-          venue
-        </h2>
+        <h2 className="font-heading text-xl sm:text-2xl">venue</h2>
 
-        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">{VENUE_NAME}</p>
+        <p className="mt-4 font-body text-base sm:mt-5 sm:text-lg">
+          {VENUE_NAME}
+        </p>
 
         <a
           href={MAPS_URL}
@@ -58,17 +52,12 @@ const DinnerSection = () => {
 
           <div className="space-y-4 sm:space-y-5">
             {schedule.map((item) => (
-              <div
-                key={item}
-                className="relative flex items-center gap-5"
-              >
+              <div key={item} className="relative flex items-center gap-5">
                 {/* Timeline circle */}
                 <div className="z-10 h-3 w-3 shrink-0 rounded-full border border-secondary bg-primary" />
 
                 {/* Schedule text */}
-                <p className="font-body text-sm sm:text-base">
-                  {item}
-                </p>
+                <p className="font-body text-sm sm:text-base">{item}</p>
               </div>
             ))}
           </div>
@@ -77,9 +66,7 @@ const DinnerSection = () => {
 
       {/* Dress code */}
       <div className="mt-10 text-center sm:mt-12">
-        <h2 className="font-heading text-xl sm:text-2xl">
-          dress code
-        </h2>
+        <h2 className="font-heading text-xl sm:text-2xl">dress code</h2>
 
         <p className="mt-5 font-body text-sm sm:mt-6 sm:text-base">
           not prettier than carina

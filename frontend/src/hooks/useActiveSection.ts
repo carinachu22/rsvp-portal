@@ -12,10 +12,7 @@ const useActiveSection = (sectionIds: string[]) => {
       (entries) => {
         const visibleSection = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio,
-          )[0];
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
         if (visibleSection) {
           setActiveSection(visibleSection.target.id);

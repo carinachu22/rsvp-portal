@@ -16,7 +16,8 @@ type ShoppingGameProps = {
 };
 
 const receiptLine = (total: number) => {
-  if (total === 0) return "Went in, came out empty-handed. Very disciplined of you.";
+  if (total === 0)
+    return "Went in, came out empty-handed. Very disciplined of you.";
   if (total < 50) return "A modest haul. We respect the restraint.";
   if (total < 150) return "Now this is starting to feel familiar.";
   if (total < 300) return "Okay, now THIS is a guilty pleasure.";
@@ -48,7 +49,10 @@ const ShoppingGame = ({
 
   const addToCart = (itemId: string) => {
     if (phase !== "playing") return;
-    setCart((current) => ({ ...current, [itemId]: (current[itemId] ?? 0) + 1 }));
+    setCart((current) => ({
+      ...current,
+      [itemId]: (current[itemId] ?? 0) + 1,
+    }));
   };
 
   const cartEntries = Object.entries(cart).filter(([, count]) => count > 0);
@@ -74,7 +78,9 @@ const ShoppingGame = ({
             <span>·</span>
             <span>Cart: ${total}</span>
           </div>
-          <p className="mt-1 font-body text-xs text-white/40">Tap what you'd grab.</p>
+          <p className="mt-1 font-body text-xs text-white/40">
+            Tap what you'd grab.
+          </p>
 
           <div className="mt-6 grid w-full max-w-sm grid-cols-3 gap-3">
             {items.map((item) => {
@@ -98,7 +104,9 @@ const ShoppingGame = ({
                   <span className="text-center font-body text-[11px] leading-tight text-white/80">
                     {item.name}
                   </span>
-                  <span className="font-body text-[10px] text-white/50">${item.price}</span>
+                  <span className="font-body text-[10px] text-white/50">
+                    ${item.price}
+                  </span>
                 </button>
               );
             })}
@@ -108,11 +116,15 @@ const ShoppingGame = ({
 
       {phase === "done" && (
         <div className="mt-6 w-full max-w-sm">
-          <p className="text-center font-body text-sm text-white/70">Time's up! Here's your receipt:</p>
+          <p className="text-center font-body text-sm text-white/70">
+            Time's up! Here's your receipt:
+          </p>
 
           <div className="mt-4 border border-white/15 bg-white/5 px-4 py-4">
             {cartEntries.length === 0 ? (
-              <p className="text-center font-body text-xs text-white/50">(empty cart)</p>
+              <p className="text-center font-body text-xs text-white/50">
+                (empty cart)
+              </p>
             ) : (
               <ul className="space-y-1.5 font-body text-xs text-white/80">
                 {cartEntries.map(([itemId, count]) => {
@@ -136,7 +148,9 @@ const ShoppingGame = ({
             </div>
           </div>
 
-          <p className="mt-4 text-center font-body text-xs text-white/60">{receiptLine(total)}</p>
+          <p className="mt-4 text-center font-body text-xs text-white/60">
+            {receiptLine(total)}
+          </p>
 
           <div className="mt-6 flex justify-center gap-4">
             <button

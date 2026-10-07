@@ -1,22 +1,21 @@
 import { useEffect, useState } from "react";
 import { ACCESS_STORAGE_KEY, type Invitation } from "./access";
 
-
 import AccessSection from "./sections/AccessSection";
 import WeddingPage from "./pages/WeddingPage";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const App = () => {
   const [guestAccess, setGuestAccess] = useState<Invitation | null>(null);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
 
   const handleChangeCode = () => {
-  localStorage.removeItem(ACCESS_STORAGE_KEY);
-  setGuestAccess(null);
+    localStorage.removeItem(ACCESS_STORAGE_KEY);
+    setGuestAccess(null);
   };
 
- useEffect(() => {
+  useEffect(() => {
     const savedCode = localStorage.getItem(ACCESS_STORAGE_KEY);
 
     if (!savedCode) {
@@ -49,19 +48,23 @@ const App = () => {
   }, []);
 
   if (loading) {
-  return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-primary px-6 text-secondary">
-      <p className="animate-pulse font-heading text-2xl">C & J</p>
-      <p className="mt-3 font-body text-xs text-secondary/60">Loading your invitation...</p>
-    </main>
-  );
-}
+    return (
+      <main className="flex min-h-dvh flex-col items-center justify-center bg-primary px-6 text-secondary">
+        <p className="animate-pulse font-heading text-2xl">C & J</p>
+        <p className="mt-3 font-body text-xs text-secondary/60">
+          Loading your invitation...
+        </p>
+      </main>
+    );
+  }
 
   if (!guestAccess) {
     return <AccessSection onAccessGranted={setGuestAccess} />;
   }
 
-  return <WeddingPage invitation={guestAccess} onChangeCode={handleChangeCode} />;
+  return (
+    <WeddingPage invitation={guestAccess} onChangeCode={handleChangeCode} />
+  );
 };
 
 export default App;

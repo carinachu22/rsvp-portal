@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 // import photoOne from "../assets/images/stripPhotoOne.jpg"; // add your real photos, then reference them below
-import engagedPhoto from "../assets/images/engagedPhoto.jpg"
-import yataPhoto from "../assets/images/yataPhoto.jpg"
-import graduatedPhoto from "../assets/images/graduatedPhoto.jpg"
-import ldrOverPhoto from "../assets/images/ldrLegoPhoto.jpg"
-
+import engagedPhoto from "../assets/images/engagedPhoto.jpg";
+import yataPhoto from "../assets/images/yataPhoto.jpg";
+import graduatedPhoto from "../assets/images/graduatedPhoto.jpg";
+import ldrOverPhoto from "../assets/images/ldrLegoPhoto.jpg";
 
 type StripPhoto = {
   id: string;
@@ -14,9 +13,9 @@ type StripPhoto = {
 // Replace with your 4 photos. Any without a src show a placeholder frame.
 const PHOTOS: StripPhoto[] = [
   { id: "1", src: engagedPhoto },
-  { id: "2" , src: graduatedPhoto },
+  { id: "2", src: graduatedPhoto },
   { id: "3", src: ldrOverPhoto },
-  { id: "4" , src: yataPhoto },
+  { id: "4", src: yataPhoto },
 ];
 
 const PhotoStripSection = () => {
@@ -61,7 +60,10 @@ const PhotoStripSection = () => {
           className="mx-auto w-40 bg-white px-2 pb-3 pt-2 shadow-lg"
           style={{
             transform: "translateY(-100%)",
-            animation: runId > 0 ? "strip-slide 7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards" : undefined,
+            animation:
+              runId > 0
+                ? "strip-slide 7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards"
+                : undefined,
           }}
         >
           <div className="space-y-2">

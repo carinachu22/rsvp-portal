@@ -4,11 +4,11 @@ import type { LunchGuestForm, DinnerGuestForm } from "../types/rsvp";
 import rsvpPhoto from "../assets/images/rsvpPhoto.png";
 import Button from "../components/Button";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type RSVPSectionProps = {
   invitation: Invitation;
-  guestName:string;
+  guestName: string;
 };
 
 type ExistingRsvpResponse = {
@@ -58,7 +58,9 @@ function buildLunchGuestsFromRsvp(
   rsvp: ExistingRsvpResponse,
 ): LunchGuestForm[] {
   const byGuestId = new Map(
-    rsvp.lunchAttendees.filter((a) => !a.isPlusOne).map((a) => [a.invitedGuestId, a]),
+    rsvp.lunchAttendees
+      .filter((a) => !a.isPlusOne)
+      .map((a) => [a.invitedGuestId, a]),
   );
 
   const invited: LunchGuestForm[] = invitation.invitedGuests.map((g) => {
@@ -89,7 +91,9 @@ function buildDinnerGuestsFromRsvp(
   invitation: Invitation,
   rsvp: ExistingRsvpResponse,
 ): DinnerGuestForm[] {
-  const byGuestId = new Map(rsvp.dinnerAttendees.map((a) => [a.invitedGuestId, a]));
+  const byGuestId = new Map(
+    rsvp.dinnerAttendees.map((a) => [a.invitedGuestId, a]),
+  );
 
   return invitation.invitedGuests
     .filter((g) => g.invited_to_dinner)
@@ -106,7 +110,7 @@ function buildDinnerGuestsFromRsvp(
 
 const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
   const [loadingExisting, setLoadingExisting] = useState(true);
-  const [viewMode, setViewMode] = useState<ViewMode>("form")
+  const [viewMode, setViewMode] = useState<ViewMode>("form");
   const [hasExistingRsvp, setHasExistingRsvp] = useState(false);
 
   const [massAttending, setMassAttending] = useState<boolean | null>(null);
@@ -156,7 +160,6 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         setDinnerGuests(buildDinnerGuestsFromRsvp(invitation, data));
         setHasExistingRsvp(true);
         setViewMode("summary");
-
       } catch {
         // Couldn't check — proceed with a blank form rather than blocking the guest
         setViewMode("form");
@@ -172,13 +175,17 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
   const toggleLunchGuest = (index: number) => {
     setLunchGuests((current) =>
-      current.map((guest, i) => (i === index ? { ...guest, selected: !guest.selected } : guest)),
+      current.map((guest, i) =>
+        i === index ? { ...guest, selected: !guest.selected } : guest,
+      ),
     );
   };
 
   const toggleDinnerGuest = (index: number) => {
     setDinnerGuests((current) =>
-      current.map((guest, i) => (i === index ? { ...guest, selected: !guest.selected } : guest)),
+      current.map((guest, i) =>
+        i === index ? { ...guest, selected: !guest.selected } : guest,
+      ),
     );
   };
 
@@ -188,7 +195,13 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
     setLunchGuests((current) => [
       ...current,
-      { invitedGuestId: null, name: "", isPlusOne: true, selected: true, dietaryPreference: "" },
+      {
+        invitedGuestId: null,
+        name: "",
+        isPlusOne: true,
+        selected: true,
+        dietaryPreference: "",
+      },
     ]);
   };
 
@@ -196,15 +209,27 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
     setLunchGuests((current) => current.filter((_, i) => i !== index));
   };
 
-  const updateLunchGuest = (index: number, field: "name" | "dietaryPreference", value: string) => {
+  const updateLunchGuest = (
+    index: number,
+    field: "name" | "dietaryPreference",
+    value: string,
+  ) => {
     setLunchGuests((current) =>
-      current.map((guest, i) => (i === index ? { ...guest, [field]: value } : guest)),
+      current.map((guest, i) =>
+        i === index ? { ...guest, [field]: value } : guest,
+      ),
     );
   };
 
-  const updateDinnerGuest = (index: number, field: "dietaryPreference", value: string) => {
+  const updateDinnerGuest = (
+    index: number,
+    field: "dietaryPreference",
+    value: string,
+  ) => {
     setDinnerGuests((current) =>
-      current.map((guest, i) => (i === index ? { ...guest, [field]: value } : guest)),
+      current.map((guest, i) =>
+        i === index ? { ...guest, [field]: value } : guest,
+      ),
     );
   };
 
@@ -225,8 +250,12 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
       return;
     }
 
-    const selectedLunchGuests = lunchAttending ? lunchGuests.filter((g) => g.selected) : [];
-    const selectedDinnerGuests = dinnerAttending ? dinnerGuests.filter((g) => g.selected) : [];
+    const selectedLunchGuests = lunchAttending
+      ? lunchGuests.filter((g) => g.selected)
+      : [];
+    const selectedDinnerGuests = dinnerAttending
+      ? dinnerGuests.filter((g) => g.selected)
+      : [];
 
     if (selectedLunchGuests.some((g) => g.isPlusOne && !g.name.trim())) {
       setSubmitError("Please enter a name for each +1 guest.");
@@ -239,8 +268,16 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
       attendingMass: massAttending,
       lunchAttendees: selectedLunchGuests.map((g) =>
         g.isPlusOne
-          ? { name: g.name, isPlusOne: true, dietaryPreference: g.dietaryPreference }
-          : { invitedGuestId: g.invitedGuestId, isPlusOne: false, dietaryPreference: g.dietaryPreference },
+          ? {
+              name: g.name,
+              isPlusOne: true,
+              dietaryPreference: g.dietaryPreference,
+            }
+          : {
+              invitedGuestId: g.invitedGuestId,
+              isPlusOne: false,
+              dietaryPreference: g.dietaryPreference,
+            },
       ),
       dinnerAttendees: selectedDinnerGuests.map((g) => ({
         invitedGuestId: g.invitedGuestId,
@@ -258,106 +295,117 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
       if (!res.ok) {
         const errBody = await res.json();
-        setSubmitError(errBody.errors?.join(" ") || errBody.error || "Something went wrong.");
+        setSubmitError(
+          errBody.errors?.join(" ") || errBody.error || "Something went wrong.",
+        );
         return;
       }
 
       setHasExistingRsvp(true);
       setViewMode("summary");
-
     } catch {
-      setSubmitError("Couldn't reach the server. Please check your connection and try again.");
+      setSubmitError(
+        "Couldn't reach the server. Please check your connection and try again.",
+      );
     } finally {
       setSubmitting(false);
     }
   };
 
   if (loadingExisting) {
-  return (
-    <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
-      <div className="w-full max-w-sm animate-pulse border border-secondary/30 px-5 py-6 sm:px-7 sm:py-8">
-        <div className="flex flex-col items-center">
-          <div className="mb-2 h-10 w-10 rounded-full bg-secondary/10" />
-          <div className="h-6 w-32 bg-secondary/10" />
-          <div className="mt-2 h-3 w-48 bg-secondary/10" />
+    return (
+      <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
+        <div className="w-full max-w-sm animate-pulse border border-secondary/30 px-5 py-6 sm:px-7 sm:py-8">
+          <div className="flex flex-col items-center">
+            <div className="mb-2 h-10 w-10 rounded-full bg-secondary/10" />
+            <div className="h-6 w-32 bg-secondary/10" />
+            <div className="mt-2 h-3 w-48 bg-secondary/10" />
+          </div>
+          <div className="mt-8 space-y-3">
+            <div className="mx-auto h-3 w-24 bg-secondary/10" />
+            <div className="h-7 w-full bg-secondary/10" />
+            <div className="h-7 w-full bg-secondary/10" />
+            <div className="h-7 w-full bg-secondary/10" />
+          </div>
         </div>
-        <div className="mt-8 space-y-3">
-          <div className="mx-auto h-3 w-24 bg-secondary/10" />
-          <div className="h-7 w-full bg-secondary/10" />
-          <div className="h-7 w-full bg-secondary/10" />
-          <div className="h-7 w-full bg-secondary/10" />
-        </div>
-      </div>
-      <p className="mt-4 font-body text-xs text-secondary/60">Checking for your RSVP...</p>
-    </section>
-  );
-}
+        <p className="mt-4 font-body text-xs text-secondary/60">
+          Checking for your RSVP...
+        </p>
+      </section>
+    );
+  }
   if (viewMode === "summary") {
-  const attendingLunchGuests = lunchGuests.filter((g) => g.selected);
-  const attendingDinnerGuests = dinnerGuests.filter((g) => g.selected);
+    const attendingLunchGuests = lunchGuests.filter((g) => g.selected);
+    const attendingDinnerGuests = dinnerGuests.filter((g) => g.selected);
 
-  return (
-    <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
-      <div className="w-full max-w-sm border border-secondary px-5 py-6 sm:px-7 sm:py-8">
-        <div className="flex flex-col items-center text-center">
-          <img src={rsvpPhoto} alt="" className="w-40 sm:w-36" />
-          <h1 className="mt-2 font-heading text-2xl text-secondary sm:text-3xl">
-            you've already RSVP'd!
-          </h1>
-          <p className="mt-2 font-body text-xs text-secondary/70">
-            Here's what we have recorded
-          </p>
-        </div>
-
-        <div className="mt-6 space-y-5 font-body text-sm">
-          <div>
-            <p className="text-xs text-secondary/60">Submitted by</p>
-            <p className="mt-0.5">{guestName}</p>
-            <p className="text-xs text-secondary/70">{email}</p>
+    return (
+      <section className="flex flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
+        <div className="w-full max-w-sm border border-secondary px-5 py-6 sm:px-7 sm:py-8">
+          <div className="flex flex-col items-center text-center">
+            <img src={rsvpPhoto} alt="" className="w-40 sm:w-36" />
+            <h1 className="mt-2 font-heading text-2xl text-secondary sm:text-3xl">
+              you've already RSVP'd!
+            </h1>
+            <p className="mt-2 font-body text-xs text-secondary/70">
+              Here's what we have recorded
+            </p>
           </div>
 
-          <div>
-            <p className="text-xs text-secondary/60">Mass</p>
-            <p className="mt-0.5">{massAttending ? "Attending" : "Not attending"}</p>
-          </div>
-
-          <div>
-            <p className="text-xs text-secondary/60">Lunch</p>
-            {lunchAttending && attendingLunchGuests.length > 0 ? (
-              <p className="mt-0.5">
-                {attendingLunchGuests.map((g) => (g.isPlusOne ? `${g.name} (+1)` : g.name)).join(", ")}
-              </p>
-            ) : (
-              <p className="mt-0.5">Not attending</p>
-            )}
-          </div>
-
-          {dinnerAvailable && (
+          <div className="mt-6 space-y-5 font-body text-sm">
             <div>
-              <p className="text-xs text-secondary/60">Dinner</p>
-              {dinnerAttending && attendingDinnerGuests.length > 0 ? (
-                <p className="mt-0.5">{attendingDinnerGuests.map((g) => g.name).join(", ")}</p>
+              <p className="text-xs text-secondary/60">Submitted by</p>
+              <p className="mt-0.5">{guestName}</p>
+              <p className="text-xs text-secondary/70">{email}</p>
+            </div>
+
+            <div>
+              <p className="text-xs text-secondary/60">Mass</p>
+              <p className="mt-0.5">
+                {massAttending ? "Attending" : "Not attending"}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs text-secondary/60">Lunch</p>
+              {lunchAttending && attendingLunchGuests.length > 0 ? (
+                <p className="mt-0.5">
+                  {attendingLunchGuests
+                    .map((g) => (g.isPlusOne ? `${g.name} (+1)` : g.name))
+                    .join(", ")}
+                </p>
               ) : (
                 <p className="mt-0.5">Not attending</p>
               )}
             </div>
-          )}
-        </div>
 
-        <div className="mt-7">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => setViewMode("form")}
-            className="h-10 w-full font-body text-xs"
-          >
-            Edit RSVP
-          </Button>
+            {dinnerAvailable && (
+              <div>
+                <p className="text-xs text-secondary/60">Dinner</p>
+                {dinnerAttending && attendingDinnerGuests.length > 0 ? (
+                  <p className="mt-0.5">
+                    {attendingDinnerGuests.map((g) => g.name).join(", ")}
+                  </p>
+                ) : (
+                  <p className="mt-0.5">Not attending</p>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-7">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setViewMode("form")}
+              className="h-10 w-full font-body text-xs"
+            >
+              Edit RSVP
+            </Button>
+          </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
+    );
+  }
 
   return (
     <section className="flex min-h-screen flex-col items-center bg-primary px-4 py-8 text-secondary sm:px-8 sm:py-12">
@@ -378,7 +426,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
         {/* ================= YOUR DETAILS ================= */}
         <div className="mt-7">
-          <h2 className="text-center font-heading text-2xl text-secondary">your details</h2>
+          <h2 className="text-center font-heading text-2xl text-secondary">
+            your details
+          </h2>
 
           <input
             type="email"
@@ -393,7 +443,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         {/* ================= MASS ================= */}
         <div className="mt-7 text-center">
           <h2 className="font-heading text-2xl text-secondary">mass</h2>
-          <p className="mt-2 font-body text-secondary">Are you joining us for the mass?</p>
+          <p className="mt-2 font-body text-secondary">
+            Are you joining us for the mass?
+          </p>
 
           <div className="mt-2 px-10 flex gap-2">
             <Button
@@ -441,7 +493,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
           {lunchAttending && (
             <div className="mt-4 text-left">
-              <p className="font-body text-xs text-secondary">Who will be joining us?</p>
+              <p className="font-body text-xs text-secondary">
+                Who will be joining us?
+              </p>
 
               <div className="mt-2 space-y-3">
                 {lunchGuests.map((guest, index) => (
@@ -471,7 +525,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                       <input
                         type="text"
                         value={guest.name}
-                        onChange={(event) => updateLunchGuest(index, "name", event.target.value)}
+                        onChange={(event) =>
+                          updateLunchGuest(index, "name", event.target.value)
+                        }
                         placeholder="Name"
                         className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
                       />
@@ -481,7 +537,13 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                       <input
                         type="text"
                         value={guest.dietaryPreference}
-                        onChange={(event) => updateLunchGuest(index, "dietaryPreference", event.target.value)}
+                        onChange={(event) =>
+                          updateLunchGuest(
+                            index,
+                            "dietaryPreference",
+                            event.target.value,
+                          )
+                        }
                         placeholder="Dietary preference"
                         className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
                       />
@@ -490,8 +552,13 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                 ))}
               </div>
 
-              {lunchGuests.filter((g) => g.isPlusOne).length < invitation.lunchPlusOnesAllowed && (
-                <Button type="button" onClick={addLunchPlusOne} className="mt-2 font-body text-xs underline">
+              {lunchGuests.filter((g) => g.isPlusOne).length <
+                invitation.lunchPlusOnesAllowed && (
+                <Button
+                  type="button"
+                  onClick={addLunchPlusOne}
+                  className="mt-2 font-body text-xs underline"
+                >
                   + Add guest
                 </Button>
               )}
@@ -526,7 +593,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
             {dinnerAttending && (
               <div className="mt-4 text-left">
-                <p className="font-body text-xs text-secondary">Who will be joining us?</p>
+                <p className="font-body text-xs text-secondary">
+                  Who will be joining us?
+                </p>
 
                 <div className="mt-2 space-y-3">
                   {dinnerGuests.map((guest, index) => (
@@ -544,7 +613,13 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
                         <input
                           type="text"
                           value={guest.dietaryPreference}
-                          onChange={(event) => updateDinnerGuest(index, "dietaryPreference", event.target.value)}
+                          onChange={(event) =>
+                            updateDinnerGuest(
+                              index,
+                              "dietaryPreference",
+                              event.target.value,
+                            )
+                          }
                           placeholder="Dietary preference"
                           className="mt-1 h-7 w-full border-b border-secondary/30 bg-transparent px-1 font-body text-xs text-secondary outline-none placeholder:text-secondary/60"
                         />
@@ -560,7 +635,9 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
         {/* ================= SUBMIT ================= */}
         <div className="mt-7 flex justify-center">
           {submitError && (
-            <p className="mb-2 text-center font-body text-xs text-red-600">{submitError}</p>
+            <p className="mb-2 text-center font-body text-xs text-red-600">
+              {submitError}
+            </p>
           )}
 
           <Button
@@ -568,7 +645,11 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
             variant="secondary"
             className="h-10 disabled:opacity-50"
           >
-            {submitting ? "Submitting..." : hasExistingRsvp ? "Update RSVP" : "SUBMIT"}
+            {submitting
+              ? "Submitting..."
+              : hasExistingRsvp
+                ? "Update RSVP"
+                : "SUBMIT"}
           </Button>
         </div>
       </form>

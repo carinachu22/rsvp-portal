@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ACCESS_STORAGE_KEY, type Invitation } from "../access";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type AccessSectionProps = {
   onAccessGranted: (access: Invitation) => void;
@@ -36,10 +36,12 @@ const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
         invitedGuests: data.invitedGuests,
       };
 
-      localStorage.setItem(ACCESS_STORAGE_KEY, enteredCode)
+      localStorage.setItem(ACCESS_STORAGE_KEY, enteredCode);
       onAccessGranted(access);
     } catch {
-      setError("Something went wrong. Please check your connection and try again.");
+      setError(
+        "Something went wrong. Please check your connection and try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -56,7 +58,7 @@ const AccessSection = ({ onAccessGranted }: AccessSectionProps) => {
             Invitation Code
           </label>
 
-         <input
+          <input
             id="invitation-code"
             type="text"
             value={code}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface InvitedGuest {
   id: string;
@@ -12,7 +12,7 @@ interface InvitationData {
   invitedGuests: InvitedGuest[];
 }
 
-const API_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = "http://localhost:3001";
 
 export function useInvitation(code: string | null) {
   const [invitation, setInvitation] = useState<InvitationData | null>(null);
@@ -29,7 +29,7 @@ export function useInvitation(code: string | null) {
       .then(async (res) => {
         if (!res.ok) {
           const body = await res.json();
-          throw new Error(body.error || 'Something went wrong');
+          throw new Error(body.error || "Something went wrong");
         }
         return res.json();
       })
