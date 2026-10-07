@@ -19,7 +19,7 @@ router.get("/:code", async (req, res) => {
     .maybeSingle();
 
   if (error) return res.status(500).json({ error: "Failed to fetch RSVP" });
-  if (!rsvp) return res.status(200).json({ "No RSVP submitted yet" });
+  if (!rsvp) return res.status(200).json({ error: "No RSVP submitted yet" });
 
   const { data: lunchAttendees } = await supabase
     .from("rsvp_lunch_attendees")
