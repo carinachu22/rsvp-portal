@@ -14,7 +14,11 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "multer": "^2.4.0",
     "ws": "^8.21.3",
     "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "prettier": "3.9.9"
   }
 }

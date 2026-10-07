@@ -1,10 +1,11 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const getInvitationByCode = require('../lib/getInvitationByCode');
+const getInvitationByCode = require("../lib/getInvitationByCode");
 
-router.get('/:code', async (req, res) => {
+router.get("/:code", async (req, res) => {
   const invitation = await getInvitationByCode(req.params.code);
-  if (!invitation) return res.status(404).json({ error: 'Invalid invitation code' });
+  if (!invitation)
+    return res.status(404).json({ error: "Invalid invitation code" });
 
   res.json({
     hasDinnerAccess: invitation.has_dinner_access,
