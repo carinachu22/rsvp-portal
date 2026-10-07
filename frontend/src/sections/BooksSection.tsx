@@ -290,12 +290,12 @@ const BooksSection = () => {
     <img
       src={jyChild}
       alt="Jia Yue as a kid"
-      className="h-36 w-28 rotate-[2deg] border-4 border-white object-cover shadow-md"
+      className="h-44 w-34 rotate-[2deg] border-4 border-white object-cover shadow-md"
     />
     <img
       src={carinaChild}
       alt="Carina as a kid"
-      className="h-36 w-28 rotate-[-2deg] border-4 border-white object-cover shadow-md"
+      className="h-44 w-34 rotate-[-2deg] border-4 border-white object-cover shadow-md"
     />
   </div>
 
@@ -307,12 +307,12 @@ const BooksSection = () => {
     <img
       src={jyNow}
       alt="Jia Yue now"
-      className="h-36 w-28 rotate-[2deg] border-4 border-white object-cover shadow-md"
+      className="h-44 w-34 rotate-[2deg] border-4 border-white object-cover shadow-md"
     />
     <img
       src={carinaNow}
       alt="Carina now"
-      className="h-36 w-28 rotate-[-2deg] border-4 border-white object-cover shadow-md"
+      className="h-44 w-34 rotate-[-2deg] border-4 border-white object-cover shadow-md"
     />
   </div>
 
