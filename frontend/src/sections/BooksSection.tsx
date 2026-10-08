@@ -73,7 +73,7 @@ type Recommendation = {
 };
 
 const BOOKS: Book[] = [
-  { id: "1", title: "Slaughterhouse V", spineColor: "#A8583F", coverImage: slaughterhouse, thoughts: "A gift by a secondary school which sparked a greater interest to read more.", thoughtsBy: "jia yue" },
+  { id: "1", title: "Slaughterhouse V", spineColor: "#A8583F", coverImage: slaughterhouse, thoughts: "A gift by a secondary school teacher which sparked a greater interest to read more.", thoughtsBy: "jia yue" },
   { id: "2", title: "Harry Potter and the philosopher's stone", spineColor: "#8C6239", coverImage: harryPotter, thoughts: "NEED I SAY MORE", thoughtsBy: "carina", memoryImage: meReadingHarryPotter, memoryCaption: " 9 y/o me reading this for the first time on our flight to hk" },
   { id: "3", title: "How's life?", spineColor: "#4C5B72", coverImage: howIsLife, thoughts: "A great book to ground us when designing for our world.", thoughtsBy: "jia yue" },
   { id: "4", title: "Educated", spineColor: "#B98B33", coverImage: educated, thoughts: "A really interesting perspective on the privilege we do have, and how some yearn for what we take for granted.", thoughtsBy: "jia yue" },

@@ -27,7 +27,7 @@ function formatGuestNames(guests: InvitedGuest[]): string {
 const guestNames = formatGuestNames(guests)
   return (
     <section className="flex flex-col items-center justify-center bg-primary px-6 py-12 text-secondary sm:px-8 sm:py-16">
-      <p className="font-body text-secondary">HELLO {guestNames}!!</p>
+      <p className="font-body text-center text-secondary">HELLO {guestNames}!!</p>
 
       <p className="mt-3 mb-10 max-w-xs text-center font-body text-secondary">
         We'd love to invite you to come celebrate with us on a momentous day!!!
@@ -35,7 +35,7 @@ const guestNames = formatGuestNames(guests)
 
       <h1 className="font-heading text-3xl">Carina & Jia Yue</h1>
 
-      <img src={gettingMarriedPhoto} alt="" className="mb-8 w-80" />
+      <img src={gettingMarriedPhoto} alt="" className="mb-8 w-72" />
 
       <p className="font-heading text-3xl">3 April 2027</p>
 

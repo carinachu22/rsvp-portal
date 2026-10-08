@@ -30,23 +30,23 @@ const DinnerParkingAnswer = () => (
           href={PARLIAMENT_CARPARK_MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70"
         >
-          {PARLIAMENT_CARPARK_ADDRESS} 
+          {PARLIAMENT_CARPARK_ADDRESS}
         </a>
-        <p className = "font-body text-secondary">($2.43 for 4hrs after 6pm Saturday)</p>
+        <p className = "font-body text-secondary">(5mins walk, $2.43 for 4hrs after 6pm Saturday)</p>
         </li>
         <li>
           <a
           href={SIX_BATTERY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70 sm:text-sm"
+          className="mt-1 inline-flex items-center font-body text-secondary underline decoration-secondary/40 underline-offset-2 transition-opacity hover:opacity-70"
         >
-          {SIX_BATTERY_ADDRESS} 
+          {SIX_BATTERY_ADDRESS}
           
         </a>
-        <p className = "font-body text-secondary">(Formerly standard chartered building, $3.80 per entry on Saturday)</p>
+        <p className = "font-body text-secondary">(Formerly standard chartered building, 5mins walk, $3.80 per entry on Saturday)</p>
         </li>
 
       </ul>
@@ -62,7 +62,7 @@ const DinnerParkingAnswer = () => (
         >
           {PICKUP_POINT_ADDRESS}
         </a>
-      <p className="font-body text-secondary">We highly recommend to dropoff the guests here before parking, especially the elderly or if it's raining.</p>
+      <p className="font-body text-secondary">We highly recommend to dropoff the guests here before parking as its a 1min walk to the restaurant</p>
 
       
     </div>
@@ -87,11 +87,11 @@ const faqs: FAQ[] = [
     answer: "Lunch will be held at the church canteen with catering and coffee!",
   },
   {
-    question: "Transport to the church?",
+    question: "Transport to the church",
     answer: "There are lots of parking spaces available directly at the church venue. The church is directly connected to the Brown Line Upper Thomson MRT, Exit 3.",
   },
   {
-    question: "Where to park for the dinner venue?",
+    question: "Transport to dinner venue",
     answer: <DinnerParkingAnswer />,
     dinnerOnly: true,
   },
@@ -135,7 +135,7 @@ const FAQSection = ({ invitation }: FAQSectionProps) => {
                 onClick={() => toggleFAQ(index)}
                 className="flex w-full items-center justify-between gap-4 py-5 text-left"
               >
-                <span className="font-body text-secondary font-bold">{faq.question}</span>
+                <span className="font-body text-secondary">{faq.question}</span>
                 <span className="shrink-0 font-body text-lg">{isOpen ? "−" : "+"}</span>
               </button>
 

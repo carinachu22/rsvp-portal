@@ -87,7 +87,7 @@ const PhotoStripSection = () => {
           </div>
 
           <p className="mt-3 text-center font-heading text-xs text-secondary">
-            Carina & Jia Yue
+            over the years
           </p>
         </div>
       </div>
