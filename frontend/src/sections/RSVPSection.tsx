@@ -161,10 +161,6 @@ const loadExistingRsvp = async () => {
   }
 };
 
-const handleCancelEdit = () => {
-  loadExistingRsvp();
-};
-
 useEffect(() => {
   loadExistingRsvp();
 }, [invitation]);
