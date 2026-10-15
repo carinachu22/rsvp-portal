@@ -131,48 +131,44 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
 
   const dinnerAvailable = invitation.hasDinnerAccess;
 
-  // Check for an existing RSVP on mount, and hydrate the form if one exists
-  useEffect(() => {
-    let cancelled = false;
+const loadExistingRsvp = async () => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/rsvp/${invitation.code}`);
 
-    (async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/rsvp/${invitation.code}`);
+    if (res.status === 404) {
+      setViewMode("form");
+      return;
+    }
 
-        if (res.status === 404) {
-          // No RSVP yet — keep the defaults already in state
-          setViewMode("form");
-          return;
-        }
+    if (!res.ok) {
+      throw new Error("Failed to load existing RSVP");
+    }
 
-        if (!res.ok) {
-          throw new Error("Failed to load existing RSVP");
-        }
+    const data: ExistingRsvpResponse = await res.json();
 
-        const data: ExistingRsvpResponse = await res.json();
-        if (cancelled) return;
+    setEmail(data.submitterEmail);
+    setMassAttending(data.attendingMass);
+    setLunchAttending(data.attendingLunch);
+    setDinnerAttending(data.attendingDinner);
+    setLunchGuests(buildLunchGuestsFromRsvp(invitation, data));
+    setDinnerGuests(buildDinnerGuestsFromRsvp(invitation, data));
+    setHasExistingRsvp(true);
+    setViewMode("summary");
+  } catch {
+    setViewMode("form");
+  } finally {
+    setLoadingExisting(false);
+  }
+};
 
-        setEmail(data.submitterEmail);
-        setMassAttending(data.attendingMass);
-        setLunchAttending(data.attendingLunch);
-        setDinnerAttending(data.attendingDinner);
-        setLunchGuests(buildLunchGuestsFromRsvp(invitation, data));
-        setDinnerGuests(buildDinnerGuestsFromRsvp(invitation, data));
-        setHasExistingRsvp(true);
-        setViewMode("summary");
-      } catch {
-        // Couldn't check — proceed with a blank form rather than blocking the guest
-        setViewMode("form");
-      } finally {
-        if (!cancelled) setLoadingExisting(false);
-      }
-    })();
+const handleCancelEdit = () => {
+  loadExistingRsvp();
+};
 
-    return () => {
-      cancelled = true;
-    };
-  }, [invitation]);
-
+useEffect(() => {
+  loadExistingRsvp();
+}, [invitation]);
+ 
   const toggleLunchGuest = (index: number) => {
     setLunchGuests((current) =>
       current.map((guest, i) =>
@@ -632,26 +628,42 @@ const RSVPSection = ({ invitation, guestName }: RSVPSectionProps) => {
           </div>
         )}
 
-        {/* ================= SUBMIT ================= */}
-        <div className="mt-7 flex justify-center">
-          {submitError && (
-            <p className="mb-2 text-center font-body text-secondary text-red-600">
-              {submitError}
-            </p>
-          )}
+{/* ================= SUBMIT ================= */}
+<div className="mt-7">
+  {submitError && (
+    <p className="mb-2 text-center font-body text-red-600">
+      {submitError}
+    </p>
+  )}
 
-          <Button
-            type="submit"
-            variant="secondary"
-            className="h-10 disabled:opacity-50"
-          >
-            {submitting
-              ? "Submitting..."
-              : hasExistingRsvp
-                ? "Update RSVP"
-                : "SUBMIT"}
-          </Button>
-        </div>
+  <div className="flex justify-center gap-3">
+    <Button
+      type="button"
+      variant="primary"
+      className="h-10 flex-1"
+      onClick={() => {
+        loadExistingRsvp();
+        setSubmitError("");
+        setViewMode("summary");
+      }}
+    >
+      Cancel
+    </Button>
+
+    <Button
+      type="submit"
+      variant="secondary"
+      className="h-10 flex-1 disabled:opacity-50"
+    >
+      {submitting
+        ? "Submitting..."
+        : hasExistingRsvp
+          ? "Update RSVP"
+          : "SUBMIT"}
+    </Button>
+  </div>
+</div>
+
       </form>
     </section>
   );
