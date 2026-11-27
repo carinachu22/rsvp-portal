@@ -84,7 +84,7 @@ const faqs: FAQ[] = [
   },
   {
     question: "Where is the lunch at?",
-    answer: "Lunch will be held at the church canteen with catering and coffee!",
+    answer: "Lunch will be held at the church canteen with coffee!",
   },
   {
     question: "Transport to the church",
